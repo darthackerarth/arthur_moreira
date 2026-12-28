@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://darthackerarth.github.io/arthur_moreira/sitemap.xml

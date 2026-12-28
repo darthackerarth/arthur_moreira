@@ -18,10 +18,24 @@ try {
     const p = await context.newPage();
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
+    p.on("response", (response) => {
+      if (
+        new URL(response.url()).origin === new URL(p.url()).origin &&
+        response.status() >= 400
+      )
+        errors.push(response.status() + " " + response.url());
+    });
     p.setDefaultTimeout(3500);
     await p.goto(process.env.SITE || "http://127.0.0.1:4173/arthur_moreira/");
     await p.waitForSelector("h1");
     await p.evaluate(() => document.fonts.ready);
+    assert.equal(await p.locator("h1").innerText(), "Arthur Moreira.");
+    assert.equal(await p.locator(".full").count(), 0);
+    await p.locator(".stack").scrollIntoViewIfNeeded();
+    await p.evaluate(() =>
+      Promise.all(Array.from(document.images, (image) => image.decode())),
+    );
+    await p.evaluate(() => window.scrollTo(0, 0));
     await p.screenshot({ path: "screens/" + width + ".png" });
     for (const lang of ["en", "pt"]) {
       if (lang === "pt") await p.click(".lang");

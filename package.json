@@ -5,9 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "node test.mjs",
-    "build": "vite build --base=/arthur_moreira/",
+    "build": "vite build",
     "lint": "eslint src",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "prepare:pages": "npm run build && node scripts/sync-pages.mjs"
   },
   "repository": {
     "type": "git",

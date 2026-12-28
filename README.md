@@ -8,7 +8,7 @@ Bilingual network engineering portfolio. [Mobile view](docs/mobile.webp)
 
 Use Node 24 and npm ci. Run npx vite for development. Validate changes with npm run lint, npm run check, npm run build and npm test in that order. The local test runner expects Chromium at /usr/bin/chromium. For a Playwright-managed browser, run npx playwright install chromium and CI=true npm test. Screenshots go to screens/. Set SITE to the published URL to repeat the interaction tests against production.
 
-The build uses /arthur_moreira/ as its base. In Settings → Pages select GitHub Actions. Run Portfolio from Actions on main for the initial release. Subsequent pushes run validation and deploy dist automatically.
+GitHub Pages serves the root of main. After changes, run npm run prepare:pages and commit the generated root files alongside the source. The validation workflow checks that the committed files match the build.
 
 ## Maintenance
 
