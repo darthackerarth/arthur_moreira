@@ -11,12 +11,12 @@ import {
   Server,
   Shield,
   Cloud,
-  Database,
   Code,
   Plus,
   Mail,
+  MessageCircle,
 } from "lucide-react";
-import { links, content, locale } from "./data";
+import { links, whatsapp, content, locale } from "./data";
 import { Topology, Terminal, Earth } from "./Panels";
 import "./style.css";
 type Repo = { name: string; language: string | null; pushed_at: string };
@@ -100,12 +100,18 @@ function App() {
   const [pt, toggle] = useState(false),
     [open, menu] = useState(false),
     [active, mark] = useState("home"),
-    [filter, choose] = useState(0);
+    [filter, choose] =
+      useState<keyof ReturnType<typeof content>["projectFilters"]>("all");
   const t = locale(pt),
-    { nav, skills, projects, labs } = content(pt);
+    { nav, skills, projects, labs, focus, intro, title, projectFilters } =
+      content(pt);
   useEffect(() => {
     document.documentElement.lang = pt ? "pt-BR" : "en";
-  }, [pt]);
+    document.title = title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", intro);
+  }, [pt, title, intro]);
   useEffect(() => {
     function spy() {
       mark(
@@ -173,17 +179,8 @@ function App() {
               <h1>
                 Arthur Moreira<span>.</span>
               </h1>
-              <div className="role">
-                {skills[0][0]} <span>/</span>{" "}
-                {t("Infrastructure", "Infraestrutura")}
-              </div>
-              <h2>Connecting technology. Engineering solutions.</h2>
-              <p>
-                {t(
-                  "Computer Networks student at SENAI, building hands-on experience in enterprise networking, Linux systems, cybersecurity and cloud infrastructure.",
-                  "Estudante de Redes de Computadores no SENAI, com prática em redes corporativas, sistemas Linux, cibersegurança e infraestrutura em nuvem.",
-                )}
-              </p>
+              <h2 className="role">{focus}</h2>
+              <p>{intro}</p>
               <div className="buttons">
                 <a className="primary" href="#projects">
                   {t("View projects", "Ver projetos")}
@@ -216,11 +213,17 @@ function App() {
         </section>
         <section id="about">
           <code>01 / {nav.about}</code>
-          <h2>{t("From the rack to the cloud", "Do rack à nuvem")}</h2>
+          <h2>{t("Professional profile", "Perfil profissional")}</h2>
           <p>
             {t(
-              "At SENAI, I’ve followed the path from a labeled cable in an access rack to services running on Windows, Linux and Azure. My next goal is to specialize in data center networks, with a focus on redundancy, monitoring and automation.",
-              "No SENAI, acompanhei o caminho de um cabo identificado no rack de acesso até serviços em Windows, Linux e Azure. Quero me especializar em redes de data centers, com foco em redundância, monitoramento e automação.",
+              "I study Computer Networks at SENAI and work at Space – Technology & Innovation. I’m fluent in English and take an analytical approach to troubleshooting, using network and system diagnostics to isolate the source of a problem.",
+              "Estudo Redes de Computadores no SENAI e atuo na Space – Technology & Innovation. Tenho inglês fluente e um perfil analítico, com facilidade para diagnosticar problemas técnicos e isolar falhas em redes e sistemas.",
+            )}
+          </p>
+          <p>
+            {t(
+              "I’m preparing for the Cisco CCNA exam and building my career around network engineering and cybersecurity. My long-term goal is to work as a data center network engineer.",
+              "Estou me preparando para o exame Cisco CCNA e direcionando minha carreira para Engenharia de Redes e Cibersegurança. Meu objetivo de longo prazo é atuar como Engenheiro de Redes de Data Centers.",
             )}
           </p>
         </section>
@@ -228,39 +231,35 @@ function App() {
           <code>02 / {nav.skills}</code>
           <h2>{t("Technical expertise", "Competências técnicas")}</h2>
           {skills.map(([name, ...list], i) => {
-            const Icon = [Network, Server, Shield, Cloud, Database, Code][i];
+            const Icon = [Network, Shield, Server, Cloud, Code][i];
             return (
-              <details key={i} open={i === 0}>
+              <details key={i} open={i < 2}>
                 <summary>
                   <Icon
                     color={
-                      [
-                        "#60a5fa",
-                        "#22d3ee",
-                        "#fb7185",
-                        "#bd8cff",
-                        "#fbbf24",
-                        "#4ade80",
-                      ][i]
+                      ["#60a5fa", "#fb7185", "#22d3ee", "#bd8cff", "#4ade80"][i]
                     }
                   />{" "}
                   {name}
                   <Plus />
                 </summary>
-                {list.map((l, j) => (
-                  <p key={j}>
-                    <strong>
-                      {
-                        [
-                          t("Practiced", "Prática"),
-                          t("Developing", "Em desenvolvimento"),
-                          t("Interests", "Interesses"),
-                        ][j]
-                      }
-                    </strong>{" "}
-                    — {l}
-                  </p>
-                ))}
+                {list.map(
+                  (l, j) =>
+                    l && (
+                      <p key={j}>
+                        <strong>
+                          {
+                            [
+                              t("Practiced", "Prática"),
+                              t("Developing", "Em desenvolvimento"),
+                              t("Interests", "Interesses"),
+                            ][j]
+                          }
+                        </strong>{" "}
+                        — {l}
+                      </p>
+                    ),
+                )}
               </details>
             );
           })}
@@ -298,19 +297,21 @@ function App() {
           <code>03 / {nav.projects}</code>
           <h2>{t("Featured projects", "Projetos em destaque")}</h2>
           <div className="filters">
-            {[t("All", "Todos"), skills[2][0], "Web"].map((v, i) => (
+            {(
+              Object.keys(projectFilters) as (keyof typeof projectFilters)[]
+            ).map((category) => (
               <button
-                key={i}
-                aria-pressed={i === filter}
-                onClick={() => choose(i)}
+                key={category}
+                aria-pressed={category === filter}
+                onClick={() => choose(category)}
               >
-                {v}
+                {projectFilters[category]}
               </button>
             ))}
           </div>
           {projects
-            .filter((_, i) => !filter || (filter === 1 ? i < 2 : i === 2))
-            .map(([name, slug, tech, text]) => (
+            .filter(([, , category]) => filter === "all" || filter === category)
+            .map(([name, slug, , tech, text]) => (
               <div className="project" key={slug}>
                 <a href={links.GitHub + "/" + slug}>
                   {name} <ArrowUpRight />
@@ -321,11 +322,25 @@ function App() {
                 </div>
               </div>
             ))}
+          <p>
+            <a href="#labs">
+              {t(
+                "Explore networking, infrastructure and Azure labs",
+                "Ver laboratórios de redes, infraestrutura e Azure",
+              )}{" "}
+              ↗
+            </a>
+          </p>
           <Activity pt={pt} />
         </section>
         <section id="labs">
           <code>04 / SENAI</code>
-          <h2>{t("Engineering case studies", "Estudos de caso")}</h2>
+          <h2>
+            {t(
+              "Networking & infrastructure labs",
+              "Laboratórios de redes e infraestrutura",
+            )}
+          </h2>
           {labs.map(([title, path, body], i) => (
             <details key={i} open={!i}>
               <summary>
@@ -357,7 +372,12 @@ function App() {
               "Atuo na Space, empresa de tecnologia com foco em desenvolvimento web, software, IA e soluções digitais.",
             )}
           </p>
-          <h3>{t("Education & certifications", "Formação e certificações")}</h3>
+          <h3>
+            {t(
+              "Education & certification preparation",
+              "Formação e preparação para certificação",
+            )}
+          </h3>
           <div className="row">
             SENAI ·{" "}
             {t(
@@ -380,6 +400,10 @@ function App() {
                 <ArrowUpRight />
               </a>
             ))}
+            <a href={whatsapp.url}>
+              <MessageCircle />
+              WhatsApp <span>{whatsapp.number}</span>
+            </a>
             <a href="#home" aria-label={nav.home}>
               <ArrowUp />
             </a>

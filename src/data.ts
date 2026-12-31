@@ -3,11 +3,27 @@ export const links = {
   LinkedIn: "https://www.linkedin.com/in/arthur-moreira-99abb43b9/",
   Space: "https://spacetechn.com",
 };
+export const whatsapp = {
+  number: "+55 (11) 94808-1905",
+  url: "https://wa.me/5511948081905",
+};
+
 export const locale = (pt: boolean) => (en: string, br: string) =>
   pt ? br : en;
 export function content(pt: boolean) {
   const t = locale(pt);
+  const focus = t(
+    "Network Engineering | Cybersecurity | IT Infrastructure",
+    "Engenharia de Redes | Cibersegurança | Infraestrutura de TI",
+  );
+  const intro = t(
+    "Computer Networks student at SENAI with hands-on experience in enterprise networking, cybersecurity, systems administration and Microsoft Azure.",
+    "Estudante de Redes de Computadores no SENAI, com experiência prática em redes corporativas, cibersegurança, administração de sistemas e Microsoft Azure.",
+  );
   return {
+    focus,
+    intro,
+    title: `Arthur Moreira — ${focus}`,
     nav: {
       home: t("Home", "Início"),
       about: t("About", "Sobre"),
@@ -19,63 +35,65 @@ export function content(pt: boolean) {
     skills: [
       [
         t("Network Engineering", "Engenharia de Redes"),
-        "Cisco IOS · Packet Tracer · Switching · Routing · " +
-          t(
-            "Structured cabling · Troubleshooting",
-            "Cabeamento estruturado · Diagnóstico",
-          ),
-        "TCP/IP · OSI · IPv4 · Subnetting · VLANs · DHCP · DNS",
         t(
-          "Wireless networking · Network monitoring",
-          "Redes sem fio · Monitoramento de redes",
+          "Enterprise network infrastructure, routing and switching with Cisco IOS and Packet Tracer, VLAN segmentation, structured cabling and troubleshooting.",
+          "Infraestrutura de redes corporativas, roteamento e comutação com Cisco IOS e Packet Tracer, segmentação com VLANs, cabeamento estruturado e diagnóstico de redes.",
         ),
-      ],
-      [
-        t("Systems Administration", "Administração de Sistemas"),
-        "Linux · Windows Server · Active Directory · Group Policy · " +
-          t("Permissions", "Permissões"),
         t(
-          "Virtualization · Service administration",
-          "Virtualização · Administração de serviços",
+          "Network architecture and security, TCP/IP, OSI model, IPv4 addressing, subnetting, CIDR and VLSM.",
+          "Arquitetura e segurança de redes, TCP/IP, modelo OSI, endereçamento IPv4, subnetting, CIDR e VLSM.",
         ),
-        t("Infrastructure automation", "Automação de infraestrutura"),
       ],
       [
         t("Cybersecurity", "Cibersegurança"),
         t(
-          "Web access control studies in Python",
-          "Estudos de controle de acesso web em Python",
+          "Network, infrastructure and web application security. Vulnerability assessment and system hardening with Linux, Kali Linux and Nmap.",
+          "Segurança de redes, infraestrutura e aplicações web. Análise de vulnerabilidades e hardening de sistemas com Linux, Kali Linux e Nmap.",
         ),
         t(
-          "Network, infrastructure and web security · Vulnerability assessment · Hardening",
-          "Segurança de redes, infraestrutura e aplicações web · Avaliação de vulnerabilidades · Hardening",
-        ) + " · Nmap · Kali Linux",
-        "Ethical Hacking · " + t("Penetration testing", "Testes de intrusão"),
+          "Ethical hacking and penetration testing studies, including reconnaissance, enumeration and web access control.",
+          "Estudos de ethical hacking e testes de intrusão, incluindo reconhecimento, enumeração e controle de acesso web.",
+        ),
+      ],
+      [
+        t(
+          "IT Infrastructure & Data Centers",
+          "Infraestrutura de TI e Data Centers",
+        ),
+        t(
+          "Linux and Windows Server administration, Active Directory, Group Policy, DNS, DHCP, virtualization and network services.",
+          "Administração de Linux e Windows Server, Active Directory, políticas de grupo, DNS, DHCP, virtualização e serviços de rede.",
+        ),
+        null,
+        t(
+          "Data center networks as a long-term specialization, with an interest in spine–leaf architecture, redundancy and monitoring.",
+          "Redes de data centers como especialização futura, com interesse em arquitetura spine–leaf, redundância e monitoramento.",
+        ),
       ],
       [
         t("Cloud Computing", "Computação em Nuvem"),
-        "Microsoft Azure · Virtual Networks · Subnets · VMs · Azure SQL · Blob Storage · App Service · Azure Functions",
-        t("Application delivery", "Implantação de aplicações"),
-        t("Cloud architecture", "Arquitetura de nuvem"),
-      ],
-      [
-        t("Data Center Infrastructure", "Infraestrutura de Data Center"),
-        t("Access racks · Cabling", "Racks de acesso · Cabeamento"),
-        t("Servers · Virtualization", "Servidores · Virtualização"),
         t(
-          "Network infrastructure · Availability · Monitoring · Spine–leaf architecture",
-          "Infraestrutura de redes · Disponibilidade · Monitoramento · Arquitetura spine–leaf",
+          "Microsoft Azure labs with Virtual Networks, subnets and Virtual Machines. Application architecture using Azure App Service, Functions, SQL Database and Blob Storage.",
+          "Laboratórios no Microsoft Azure com Virtual Networks, sub-redes e Virtual Machines. Arquitetura de aplicações com Azure App Service, Functions, SQL Database e Blob Storage.",
+        ),
+        t(
+          "Cloud infrastructure and security, with attention to network segmentation and service access.",
+          "Infraestrutura e segurança em nuvem, com atenção à segmentação de redes e ao acesso a serviços.",
         ),
       ],
       [
-        t("Software Development", "Desenvolvimento de Software"),
-        "Python · Git · GitHub · " +
-          t(
-            "Web development · CLI tools",
-            "Desenvolvimento web · Ferramentas CLI",
-          ),
-        "APIs · Scripting · " + t("Automation", "Automação"),
-        t("Systems integration", "Integração de sistemas"),
+        t(
+          "Software Development & Automation",
+          "Desenvolvimento de Software e Automação",
+        ),
+        t(
+          "Web applications, Python security tools and process automation with scripts, APIs and Git.",
+          "Aplicações web, ferramentas de segurança em Python e automação de processos com scripts, APIs e Git.",
+        ),
+        t(
+          "Requirements gathering, programming logic and IoT with Arduino and C++.",
+          "Levantamento de requisitos, lógica de programação e IoT com Arduino e C++.",
+        ),
       ],
     ],
     labs: [
@@ -131,32 +149,40 @@ export function content(pt: boolean) {
         ),
       ],
     ],
+    projectFilters: {
+      all: t("All", "Todos"),
+      security: t("Cybersecurity", "Cibersegurança"),
+      web: "Web",
+    },
     projects: [
       [
         "DarthRecon",
         "darthrecon",
+        "security",
         "Python",
         t(
-          "Scattered web findings are hard to review. This early Python proof of concept groups observations for manual review. The repository includes the initial implementation and documentation.",
-          "Dados dispersos dificultam a revisão de aplicações web. Esta prova de conceito em Python organiza observações para análise manual. O repositório inclui implementação inicial e documentação.",
+          "Python research project that automates web reconnaissance and organizes URLs and parameters for manual review during security assessments.",
+          "Projeto de pesquisa em Python que automatiza o reconhecimento de aplicações web e organiza URLs e parâmetros para revisão manual em avaliações de segurança.",
         ),
       ],
       [
         "IDORTrooper",
         "idortrooper",
+        "security",
         "Python · CLI",
         t(
-          "Comparing access decisions requires consistent evidence. This offline CLI reads previously captured requests and responses. V1 documents a standard-library implementation without live HTTP traffic.",
-          "Comparar decisões de acesso exige evidências consistentes. A CLI offline lê requisições e respostas já registradas. A V1 documenta uma implementação com a biblioteca padrão, sem tráfego HTTP ao vivo.",
+          "Offline Python CLI that compares previously captured HTTP requests and responses to flag potential object-level authorization issues (IDOR/BOLA) for manual review.",
+          "CLI offline em Python que compara requisições e respostas HTTP já capturadas para sinalizar possíveis falhas de autorização em nível de objeto (IDOR/BOLA) para revisão manual.",
         ),
       ],
       [
         "Beluga Moldes e Utilidades",
         "beluga-moldes-utilidades",
+        "web",
         "Next.js · TypeScript · Tailwind CSS",
         t(
-          "To make an industrial product range easier to explore, the site combines a filterable sample catalog with six statically generated product pages and local photography.",
-          "Para facilitar a busca de produtos industriais, o site reúne catálogo demonstrativo com filtros, seis páginas estáticas de produto e fotografias locais.",
+          "Next.js site for industrial products, with a filterable demonstration catalog, six statically generated product pages and locally stored photography.",
+          "Site em Next.js para produtos industriais, com catálogo demonstrativo filtrável, seis páginas de produto geradas estaticamente e fotografias armazenadas no projeto.",
         ),
       ],
     ],

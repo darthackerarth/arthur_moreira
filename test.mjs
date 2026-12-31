@@ -39,6 +39,18 @@ try {
     await p.screenshot({ path: "screens/" + width + ".png" });
     for (const lang of ["en", "pt"]) {
       if (lang === "pt") await p.click(".lang");
+      const focus =
+        lang === "pt"
+          ? "Engenharia de Redes | Cibersegurança | Infraestrutura de TI"
+          : "Network Engineering | Cybersecurity | IT Infrastructure";
+      assert.equal(await p.locator("#home h2").innerText(), focus);
+      assert.equal(await p.title(), "Arthur Moreira — " + focus);
+      const whatsapp = p.getByRole("link", { name: /WhatsApp/ });
+      assert.equal(
+        await whatsapp.getAttribute("href"),
+        "https://wa.me/5511948081905",
+      );
+      assert.match(await whatsapp.innerText(), /\+55 \(11\) 94808-1905/);
       if (width === 320 || width === 1440) {
         const a = await new AxeBuilder({ page: p })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -113,6 +125,19 @@ try {
       }
       if (width <= 1000) await p.click(".menu");
       await p.click('nav a[href="#projects"]');
+      await p
+        .getByRole("button", {
+          name: lang === "pt" ? "Cibersegurança" : "Cybersecurity",
+          exact: true,
+        })
+        .click();
+      assert.deepEqual(
+        await p
+          .locator(".project > a")
+          .allTextContents()
+          .then((names) => names.map((name) => name.trim())),
+        ["DarthRecon", "IDORTrooper"],
+      );
       await p.locator(".filters button").last().click();
       assert.equal(await p.locator(".project").count(), 1);
       await p.click(".filters button:first-child");

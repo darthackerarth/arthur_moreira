@@ -13,7 +13,7 @@ import {
   Maximize2,
   Minimize2,
 } from "lucide-react";
-import { locale, content, links } from "./data";
+import { locale, content, links, whatsapp } from "./data";
 export function Earth() {
   const routes = [
     "M131 216 Q302 -7 398 173",
@@ -79,7 +79,7 @@ export function Earth() {
 }
 export function Terminal({ pt }: { pt: boolean }) {
   const t = locale(pt),
-    { skills, projects } = content(pt);
+    { skills, projects, focus } = content(pt);
   const [value, set] = useState(""),
     [full, expand] = useState(false);
   const input = useRef<HTMLInputElement>(null),
@@ -87,17 +87,12 @@ export function Terminal({ pt }: { pt: boolean }) {
   const history = useRef<string[]>([]),
     pos = useRef(0);
   const about = t(
-    "Connecting technology. Engineering solutions.",
-    "Conectando tecnologia. Criando soluções de engenharia.",
+    "SENAI networking labs · Cisco CCNA preparation · Data center networks",
+    "Laboratórios de redes no SENAI · Preparação para Cisco CCNA · Redes de data centers",
   );
-  const who =
-    "Arthur Moreira\n" +
-    t(
-      "Networks · Systems · Security · Cloud",
-      "Redes · Sistemas · Segurança · Nuvem",
-    );
+  const who = "Arthur Moreira\n" + focus;
   const dirs =
-    "networking/  systems/  cybersecurity/  cloud/  datacenters/  development/";
+    "networking/  cybersecurity/  infrastructure/  cloud/  development/";
   const [lines, update] = useState([
     ["whoami", who],
     ["cat about.txt", about],
@@ -137,7 +132,7 @@ export function Terminal({ pt }: { pt: boolean }) {
         projects: list,
         experience: "Space – Technology & Innovation",
         education: "SENAI · Cisco CCNA — " + t("in progress", "em preparação"),
-        contact: Object.values(links).join("\n"),
+        contact: [...Object.values(links), whatsapp.url].join("\n"),
         github: links.GitHub,
         linkedin: links.LinkedIn,
         ls:
