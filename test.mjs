@@ -16,6 +16,19 @@ try {
       reducedMotion: "reduce",
     });
     const p = await context.newPage();
+    await p.addInitScript(() => {
+      localStorage.setItem(
+        "publicRepos",
+        JSON.stringify({
+          time: Date.now(),
+          data: ["beluga-moldes-utilidades", "veyra"].map((name) => ({
+            name,
+            language: null,
+            pushed_at: "2026-01-01T00:00:00Z",
+          })),
+        }),
+      );
+    });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("response", (response) => {
@@ -51,6 +64,42 @@ try {
         "https://wa.me/5511948081905",
       );
       assert.match(await whatsapp.innerText(), /\+55 \(11\) 94808-1905/);
+      assert.equal(
+        await whatsapp.locator("img").getAttribute("src"),
+        "./whatsapp.svg",
+      );
+      assert.equal(
+        await whatsapp.evaluate(
+          (link) => getComputedStyle(link).backgroundColor,
+        ),
+        "rgb(37, 211, 102)",
+      );
+      const veyra = p
+        .locator("#projects .project")
+        .filter({ hasText: "Veyra" });
+      assert.match(
+        await veyra.innerText(),
+        lang === "pt" ? /pela rede local/ : /over a local network/,
+      );
+      assert.equal(
+        await veyra.locator("a").getAttribute("href"),
+        "https://github.com/darthackerarth/veyra",
+      );
+      assert.equal(await p.locator('a[href*="beluga"]').count(), 0);
+      await p
+        .getByRole("button", {
+          name: lang === "pt" ? "Aplicativos" : "Applications",
+          exact: true,
+        })
+        .click();
+      assert.equal(await p.locator("#projects .project").count(), 1);
+      assert.equal(await veyra.count(), 1);
+      await p
+        .getByRole("button", {
+          name: lang === "pt" ? "Todos" : "All",
+          exact: true,
+        })
+        .click();
       if (width === 320 || width === 1440) {
         const a = await new AxeBuilder({ page: p })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa"])

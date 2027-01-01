@@ -277,6 +277,14 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
+.buttons a.whatsapp {
+  color: #071c10;
+  border-color: #25d366;
+  background: #25d366;
+}
+.buttons a.whatsapp:hover {
+  background: #60e790;
+}
 article {
   background: #090b10;
   border-radius: 15px;

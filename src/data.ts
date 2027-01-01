@@ -152,7 +152,7 @@ export function content(pt: boolean) {
     projectFilters: {
       all: t("All", "Todos"),
       security: t("Cybersecurity", "Cibersegurança"),
-      web: "Web",
+      apps: t("Applications", "Aplicativos"),
     },
     projects: [
       [
@@ -176,13 +176,13 @@ export function content(pt: boolean) {
         ),
       ],
       [
-        "Beluga Moldes e Utilidades",
-        "beluga-moldes-utilidades",
-        "web",
-        "Next.js · TypeScript · Tailwind CSS",
+        "Veyra",
+        "veyra",
+        "apps",
+        "Kotlin · Rust · Python",
         t(
-          "Next.js site for industrial products, with a filterable demonstration catalog, six statically generated product pages and locally stored photography.",
-          "Site em Next.js para produtos industriais, com catálogo demonstrativo filtrável, seis páginas de produto geradas estaticamente e fotografias armazenadas no projeto.",
+          "App for sending links and files from Android to Linux over a local network. Pair the devices, then share content with a button or a swipe gesture.",
+          "Aplicativo para enviar links e arquivos do Android para o Linux pela rede local. Após parear os dispositivos, é possível compartilhar conteúdo com um botão ou um gesto de deslizar.",
         ),
       ],
     ],

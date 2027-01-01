@@ -14,7 +14,6 @@ import {
   Code,
   Plus,
   Mail,
-  MessageCircle,
 } from "lucide-react";
 import { links, whatsapp, content, locale } from "./data";
 import { Topology, Terminal, Earth } from "./Panels";
@@ -73,15 +72,18 @@ function Activity({ pt }: { pt: boolean }) {
               ", ",
             )}
           </p>
-          {repos.slice(0, 3).map((r) => (
-            <a
-              className="row"
-              key={r.name}
-              href={links.GitHub + "/" + encodeURIComponent(r.name)}
-            >
-              {r.name} <code>{r.pushed_at.slice(0, 10)}</code>
-            </a>
-          ))}
+          {repos
+            .filter((repo) => repo.name !== "beluga-moldes-utilidades")
+            .slice(0, 3)
+            .map((r) => (
+              <a
+                className="row"
+                key={r.name}
+                href={links.GitHub + "/" + encodeURIComponent(r.name)}
+              >
+                {r.name} <code>{r.pushed_at.slice(0, 10)}</code>
+              </a>
+            ))}
         </>
       )}
       <p>
@@ -400,8 +402,8 @@ function App() {
                 <ArrowUpRight />
               </a>
             ))}
-            <a href={whatsapp.url}>
-              <MessageCircle />
+            <a className="whatsapp" href={whatsapp.url}>
+              <img src="./whatsapp.svg" alt="" width="18" height="18" />
               WhatsApp <span>{whatsapp.number}</span>
             </a>
             <a href="#home" aria-label={nav.home}>
