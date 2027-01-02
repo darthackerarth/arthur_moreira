@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light;
+  --ink: #202724;
+  --muted: #4f5a55;
+  --accent: #244d40;
+  --rule: #cdd8d1;
+  --paper: #fff;
+  --backdrop: #edf1ee;
+  font-family: Inter, "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--backdrop);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.resume {
+  max-width: 210mm;
+  margin: 32px auto;
+  padding: 15mm 17mm 14mm;
+  background: var(--paper);
+  font-size: 1rem;
+  line-height: 1.48;
+  box-shadow: 0 8px 32px #20272412;
+}
+
+.resume-header {
+  border-top: 4px solid var(--accent);
+  padding-top: 15px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 5.6vw, 2.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+}
+
+.headline {
+  margin-top: 7px;
+  color: var(--accent);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 0;
+  margin-top: 9px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.94em;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.16em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+section {
+  margin-top: 17px;
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+}
+
+h2 {
+  margin-bottom: 5px;
+  color: var(--accent);
+  font-size: 1.13em;
+  line-height: 1.22;
+}
+
+h3 {
+  font-size: 1em;
+}
+
+.role-detail {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.details {
+  margin-top: 4px;
+  padding-inline-start: 1.25em;
+}
+
+li + li,
+p + p {
+  margin-top: 2px;
+}
+
+.contacts li {
+  margin-top: 0;
+}
+
+.screen-only {
+  margin-top: 22px;
+  font-size: 0.94em;
+}
+
+@media screen and (max-width: 850px) {
+  .resume {
+    margin: 20px 16px;
+    padding: 32px clamp(18px, 5vw, 55px);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .resume {
+    margin: 0;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm 17mm;
+}
+
+@media print {
+  :root {
+    background: var(--paper);
+  }
+
+  .resume {
+    margin: 0;
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    font-size: 11pt;
+    line-height: 1.38;
+  }
+
+  .resume-header {
+    border-top-width: 3px;
+    padding-top: 13px;
+  }
+
+  h1 {
+    font-size: 29pt;
+  }
+
+  section {
+    margin-top: 15px;
+    padding-top: 9px;
+    break-inside: avoid;
+  }
+
+  .screen-only {
+    display: none;
+  }
+}
